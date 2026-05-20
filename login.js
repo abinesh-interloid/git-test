@@ -1,37 +1,15 @@
-
 function login(uname, upass) {
     const name = "Abinesh"
     const pass = "pass"
-    let success = true
-    let statuscode = 200
-    let message = "login Successfully"
-
-    if (uname == name && upass === pass) {
-        let login_suss = {
-            success: success,
-            statuscode: statuscode,
-            message: message
-        }
-        console.log(login_suss)
+    const isName = name === uname
+    const isPass = pass === upass
+    let loginData = {
+        success: isName && isPass ? true : false,
+        statusCode: isName && isPass ? 200 : 400,
+        message: isName && isPass ? "Login successfully" : !isName ? "User not found" : "Invalid pass"
     }
-    else if (uname == name && upass !== pass) {
-
-        let pass_wrong = {
-            success: false,
-            statuscode: 400,
-            message: "Password Wrong"
-        }
-        console.log(pass_wrong)
-    }
-    else {
-
-        let user_not_found = {
-            success: false,
-            statuscode: 400,
-            message: "User Name Wrong"
-        }
-        console.log(user_not_found)
-    }
+    return loginData
 }
 
-login("Abinesh", "pass")
+const loginMes = login("Abines", "pass")
+console.log(loginMes);
